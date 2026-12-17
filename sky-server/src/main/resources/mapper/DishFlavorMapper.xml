@@ -7,8 +7,14 @@
     <insert id="insertBatch" useGeneratedKeys="true" keyProperty="id">
         insert into dish_flavor (dish_id, name, value)
         values
-        <foreach collection="flavors" item="df">
-            (#{df.dishId}, #{df.name}, #{df.value}, #{df.type})
+        <foreach collection="list" item="df">
+            (#{df.dishId}, #{df.name}, #{df.value})
         </foreach>
     </insert>
+    <delete id="deleteByDishIds">
+        delete from dish_flavor where dish_id in
+        <foreach collection="dishIds" separator="," open="(" close=")" item="dishId">
+            #{dishId}
+        </foreach>
+    </delete>
 </mapper>
